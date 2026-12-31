@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>শুভ নববর্ষ ২০২৭ — দোয়া ও শুভেচ্ছা | মাঈন উদ্দিন আহমেদ নয়ন</title>
+<meta name="description" content="শুভ নববর্ষ ২০২৭। আল্লাহ তাআলা নতুন বছরে সবার জীবনে রহমত, বরকত, সুস্থতা ও হালাল রিজিক দান করুন। আমিন। — মাঈন উদ্দিন আহমেদ নয়ন (নয়ন স্যার)" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Hind Siliguri",system-ui,sans-serif;
+    background:
+      radial-gradient(900px 500px at 50% -12%, #17603c 0%, transparent 62%),
+      radial-gradient(640px 400px at 92% 14%, rgba(212,175,55,.18), transparent 60%),
+      radial-gradient(640px 440px at 4% 36%, rgba(16,120,90,.22), transparent 60%),
+      linear-gradient(180deg,#03100a 0%,#06231a 52%,#03160f 100%);
+    color:#fdf6e3;
+    min-height:100svh;
+    overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  /* subtle islamic dot lattice */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+    background-image:radial-gradient(rgba(212,175,55,.10) 1px, transparent 1.4px);
+    background-size:26px 26px;
+    -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 30%, #000 30%, transparent 78%);
+            mask-image:radial-gradient(ellipse 90% 70% at 50% 30%, #000 30%, transparent 78%);
+  }
+  #sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+
+  /* golden double frame */
+  .frame{
+    position:fixed;inset:10px;z-index:4;pointer-events:none;border-radius:20px;
+    border:1px solid rgba(212,175,55,.55);
+    box-shadow:inset 0 0 0 4px rgba(3,16,10,.0), inset 0 0 0 5px rgba(212,175,55,.22);
+  }
+  .frame i{position:absolute;width:9px;height:9px;background:#d4af37;transform:rotate(45deg)}
+  .frame i:nth-child(1){top:-5px;left:-5px}
+  .frame i:nth-child(2){top:-5px;right:-5px}
+  .frame i:nth-child(3){bottom:-5px;left:-5px}
+  .frame i:nth-child(4){bottom:-5px;right:-5px}
+
+  /* hanging lanterns */
+  .lantern{position:fixed;top:0;z-index:2;pointer-events:none;transform-origin:50% 0;animation:sway 5.5s ease-in-out infinite}
+  .lantern.left{left:max(22px,4vw)}
+  .lantern.right{right:max(22px,4vw);animation-delay:-2.7s}
+  @keyframes sway{0%,100%{transform:rotate(2.4deg)}50%{transform:rotate(-2.4deg)}}
+  .lantern .glow{filter:drop-shadow(0 0 14px rgba(255,201,92,.85))}
+
+  /* mosque silhouette along the bottom */
+  .mosque{position:fixed;left:0;right:0;bottom:0;z-index:0;pointer-events:none;line-height:0}
+  .mosque svg{width:100%;height:auto;display:block}
+
+  .wrap{position:relative;z-index:3;max-width:660px;margin:0 auto;padding:26px 22px 92px}
+
+  .bismillah{font-family:"Amiri",serif;text-align:center;font-size:1.5rem;line-height:1.6;color:#f0d488;margin:0;text-shadow:0 2px 18px rgba(240,212,136,.35)}
+  .salam{text-align:center;margin:2px 0 0;font-size:1rem;font-weight:600;color:#a7d7bd}
+  h1{
+    font-family:"Baloo Da 2","Hind Siliguri",sans-serif;
+    text-align:center;margin:10px 0 0;line-height:1.1;font-weight:800;
+    font-size:clamp(2.3rem,9vw,3.6rem);
+    text-shadow:0 4px 32px rgba(240,212,136,.32);
+  }
+  .year{
+    display:block;text-align:center;
+    font-family:"Baloo Da 2",sans-serif;font-weight:800;
+    font-size:clamp(3.9rem,18vw,7rem);line-height:1.02;letter-spacing:.02em;
+    background:linear-gradient(180deg,#fff6d8 0%,#f0d488 42%,#c99a2e 70%,#ffe9b0 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 10px 26px rgba(201,154,46,.38));
+  }
+  .en-line{text-align:center;letter-spacing:.34em;font-size:clamp(.72rem,3vw,.92rem);font-weight:600;color:#cfe8d8;margin:2px 0 0;text-transform:uppercase}
+  .orn{display:flex;align-items:center;gap:12px;max-width:330px;margin:14px auto 0}
+  .orn::before,.orn::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#d4af37,transparent)}
+  .orn svg{flex:none;filter:drop-shadow(0 0 8px rgba(212,175,55,.7))}
+
+  .card{
+    position:relative;margin-top:16px;
+    background:linear-gradient(180deg,rgba(253,246,227,.075),rgba(253,246,227,.04));
+    border:1px solid rgba(212,175,55,.5);
+    border-radius:130px 130px 24px 24px;
+    padding:34px 24px 22px;
+    backdrop-filter:blur(9px);
+    box-shadow:0 26px 60px rgba(0,0,0,.48), inset 0 0 0 6px rgba(6,35,26,.5), inset 0 0 0 7px rgba(212,175,55,.28);
+    text-align:center;
+  }
+  .card::before{
+    content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%) rotate(45deg);
+    width:10px;height:10px;background:#d4af37;box-shadow:0 0 12px rgba(212,175,55,.8);
+  }
+  .dear{font-family:"Baloo Da 2",sans-serif;font-size:1.3rem;font-weight:700;color:#ffe9b0;margin:0 0 8px;line-height:1.45}
+  .msg{font-size:1.08rem;line-height:1.82;color:#f7ecd4;margin:0}
+  .msg strong{color:#f0d488;font-weight:700}
+  .ameen{font-family:"Baloo Da 2",sans-serif;font-size:1.24rem;font-weight:700;color:#7ee2b8;margin:12px 0 0}
+  .sign{margin-top:16px;padding-top:14px;border-top:1px solid rgba(212,175,55,.28);line-height:1.55;color:#a7d7bd;font-size:.98rem}
+  .sign .from{letter-spacing:.14em;font-size:.82rem;font-weight:600;color:#8fb8a2}
+  .sign b{display:block;color:#fdf6e3;font-family:"Baloo Da 2",sans-serif;font-size:1.34rem;line-height:1.35;margin-top:2px}
+  .sign .role{color:#ffe9b0;font-weight:600}
+
+  .wishes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+  .wish{
+    background:rgba(4,26,18,.6);border:1px solid rgba(212,175,55,.3);
+    border-radius:18px;padding:12px 6px 10px;text-align:center;
+    box-shadow:0 12px 28px rgba(0,0,0,.32);
+  }
+  .wish svg{display:block;margin:0 auto 6px}
+  .wish h2{font-family:"Baloo Da 2",sans-serif;font-size:1.04rem;line-height:1.25;margin:0;color:#ffe9b0}
+  .wish p{margin:3px 0 0;font-size:.85rem;line-height:1.5;color:#c4ddcd}
+  @media(max-width:560px){.wish p{display:none}.wish{padding:10px 4px 9px}.card{padding:32px 18px 20px}}
+
+  .actions{display:flex;justify-content:center;margin-top:18px}
+  button{
+    font-family:"Hind Siliguri",sans-serif;font-weight:700;font-size:1.05rem;
+    min-height:52px;padding:12px 30px;border-radius:999px;cursor:pointer;border:0;
+    background:linear-gradient(180deg,#ffdf9e,#d9a441);color:#33230a;
+    box-shadow:0 12px 30px rgba(217,164,65,.36), inset 0 1px 0 rgba(255,255,255,.65);
+  }
+  button:active{transform:scale(.97)}
+  .hint{margin:10px 0 0;text-align:center;font-size:.92rem;color:#8fb8a2}
+  footer{margin-top:20px;text-align:center;color:#7fa892;font-size:.94rem;line-height:1.7}
+  @media (prefers-reduced-motion: reduce){
+    .lantern{animation:none}
+    button:active{transform:none}
+  }
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<div class="lantern left" aria-hidden="true">
+  <svg width="44" height="118" viewBox="0 0 44 118" fill="none">
+    <line x1="22" y1="0" x2="22" y2="34" stroke="#d4af37" stroke-width="1.6"/>
+    <circle cx="22" cy="38" r="3.4" stroke="#d4af37" stroke-width="1.8"/>
+    <path d="M13 48h18l-2.4-6.4H15.4z" fill="#c99a2e"/>
+    <path class="glow" d="M14 48h16l3.4 26a4 4 0 0 1-4 4.6H14.6a4 4 0 0 1-4-4.6z" fill="rgba(255,201,92,.28)" stroke="#d4af37" stroke-width="1.8"/>
+    <path d="M22 52v24M15.5 52l2 24M28.5 52l-2 24" stroke="#d4af37" stroke-width="1.2" opacity=".75"/>
+    <circle class="glow" cx="22" cy="64" r="5.2" fill="#ffd98a"/>
+    <path d="M16 78.6h12l-2 6h-8z" fill="#c99a2e"/>
+    <line x1="22" y1="84.6" x2="22" y2="94" stroke="#d4af37" stroke-width="1.6"/>
+    <path d="M22 94l4.6 8a5.4 5.4 0 1 1-9.2 0z" fill="#d4af37"/>
+  </svg>
+</div>
+<div class="lantern right" aria-hidden="true">
+  <svg width="44" height="118" viewBox="0 0 44 118" fill="none">
+    <line x1="22" y1="0" x2="22" y2="34" stroke="#d4af37" stroke-width="1.6"/>
+    <circle cx="22" cy="38" r="3.4" stroke="#d4af37" stroke-width="1.8"/>
+    <path d="M13 48h18l-2.4-6.4H15.4z" fill="#c99a2e"/>
+    <path class="glow" d="M14 48h16l3.4 26a4 4 0 0 1-4 4.6H14.6a4 4 0 0 1-4-4.6z" fill="rgba(255,201,92,.28)" stroke="#d4af37" stroke-width="1.8"/>
+    <path d="M22 52v24M15.5 52l2 24M28.5 52l-2 24" stroke="#d4af37" stroke-width="1.2" opacity=".75"/>
+    <circle class="glow" cx="22" cy="64" r="5.2" fill="#ffd98a"/>
+    <path d="M16 78.6h12l-2 6h-8z" fill="#c99a2e"/>
+    <line x1="22" y1="84.6" x2="22" y2="94" stroke="#d4af37" stroke-width="1.6"/>
+    <path d="M22 94l4.6 8a5.4 5.4 0 1 1-9.2 0z" fill="#d4af37"/>
+  </svg>
+</div>
+
+<div class="mosque" aria-hidden="true">
+  <svg viewBox="0 0 1440 190" preserveAspectRatio="xMidYMax slice">
+    <path fill="#02100a" d="M0 190V150h90v-34h14V86h10v-18l8-14 8 14v18h10v30h14v34h120v-22c0-30 26-40 40-58 14 18 40 28 40 58v22h150v-16c0-44 44-58 66-92 6-9 10-20 10-32V60h6v16c0 12 4 23 10 32 22 34 66 48 66 92v16h150v-22c0-30 26-40 40-58 14 18 40 28 40 58v22h120v-34h14V86h10V68l8-14 8 14v18h10v30h14v34h90v40z"/>
+    <g fill="#ffd98a" opacity=".85">
+      <rect x="292" y="150" width="7" height="14" rx="3.5"/><rect x="316" y="150" width="7" height="14" rx="3.5"/>
+      <rect x="706" y="146" width="8" height="17" rx="4"/><rect x="726" y="146" width="8" height="17" rx="4"/>
+      <rect x="1116" y="150" width="7" height="14" rx="3.5"/><rect x="1140" y="150" width="7" height="14" rx="3.5"/>
+      <rect x="112" y="96" width="6" height="11" rx="3"/><rect x="1322" y="96" width="6" height="11" rx="3"/>
+    </g>
+  </svg>
+</div>
+
+<main class="wrap">
+  <p class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+  <p class="salam">আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ</p>
+  <h1>শুভ নববর্ষ</h1>
+  <span class="year" aria-label="২০২৭">২০২৭</span>
+  <p class="en-line">Happy New Year</p>
+
+  <div class="orn" aria-hidden="true">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="#d4af37"><path d="M20.6 14.2A8.8 8.8 0 1 1 9.8 3.4a7.2 7.2 0 1 0 10.8 10.8z"/><path d="M18.5 2.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg>
+  </div>
+
+  <section class="card" aria-label="নববর্ষের দোয়া ও শুভেচ্ছা বার্তা">
+    <p class="dear">প্রিয় বাবা-মা, সম্মানিত স্যার,<br>অভিভাবক ও বন্ধুরা,</p>
+    <p class="msg">
+      আলহামদুলিল্লাহ — আরেকটি বছর পেরিয়ে আমরা নতুন বছরে পা রাখলাম।
+      আল্লাহ তাআলা <strong>২০২৭</strong> সালে আপনাদের সবার জীবনে রহমত, বরকত ও শান্তি দান করুন,
+      বিগত বছরের সব ভুল-ত্রুটি ক্ষমা করে দিন, ঈমান ও আমলের ওপর অটল রাখুন
+      এবং আপনাদের ও আপনাদের পরিবারের সবাইকে সুস্থ ও নিরাপদ রাখুন।
+      নতুন বছরটি হোক কল্যাণ, সফলতা ও হাসিতে ভরা।
+    </p>
+    <p class="ameen">আমিন, ইয়া রাব্বাল আলামিন।</p>
+    <p class="sign">
+      <span class="from">দোয়া ও শুভেচ্ছান্তে</span>
+      <b>মাঈন উদ্দিন আহমেদ নয়ন</b>
+      <span class="role">নয়ন স্যার</span> · রাইজিং সান মডেল স্কুল, সাবরাং, টেকনাফ
+    </p>
+  </section>
+
+  <section class="wishes" aria-label="নতুন বছরের চারটি দোয়া">
+    <div class="wish">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7ee2b8" stroke-width="1.8" stroke-linecap="round"><path d="M12 21C7 17 3 13.6 3 9.3A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 3.3C21 13.6 17 17 12 21z"/></svg>
+      <h2>রহমত</h2><p>আল্লাহর রহমতে ভরে উঠুক জীবন</p>
+    </div>
+    <div class="wish">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f0d488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6L3.2 9.4l6.1-.8z"/></svg>
+      <h2>বরকত</h2><p>সময় ও সম্পদে আসুক বরকত</p>
+    </div>
+    <div class="wish">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9fc7ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.4 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21z"/><path d="M5 12h4l1.5-3 2 5L14 12h5"/></svg>
+      <h2>সুস্থতা</h2><p>শরীর ও মন থাকুক ভালো সারাবছর</p>
+    </div>
+    <div class="wish">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffb3c9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
+      <h2>হালাল রিজিক</h2><p>হালাল উপার্জনে হোক সমৃদ্ধি</p>
+    </div>
+  </section>
+
+  <div class="actions">
+    <button id="burstBtn" type="button">আতশবাজি ফোটাও</button>
+  </div>
+  <p class="hint">পর্দায় যেকোনো জায়গায় ছুঁলেও আতশবাজি ফুটবে।</p>
+
+  <footer>নতুন বছর, নতুন শুরু — আল্লাহর রহমতে ২০২৭ হোক সবার জন্য সুন্দর।</footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var canvas = document.getElementById("sky");
+  var ctx = canvas.getContext("2d");
+  var W = 0, H = 0, stars = [], parts = [], rockets = [];
+  var COLORS = ["#f0d488","#ffe9b0","#7ee2b8","#a7d7bd","#9fc7ff","#ffb3c9","#ffffff"];
+
+  function resize(){
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+    stars = [];
+    var n = Math.min(160, Math.floor(W * H / 8500));
+    for (var i = 0; i < n; i++){
+      stars.push({x:Math.random()*W, y:Math.random()*H*0.85, r:Math.random()*1.4+0.4, p:Math.random()*Math.PI*2});
+    }
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  function explode(x, y){
+    var color = COLORS[Math.floor(Math.random()*COLORS.length)];
+    var count = reduced ? 24 : 76;
+    for (var i = 0; i < count; i++){
+      var a = (Math.PI*2*i)/count + Math.random()*0.12;
+      var sp = 1.6 + Math.random()*3.8;
+      parts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,decay:0.008+Math.random()*0.012,color:Math.random()<0.75?color:COLORS[Math.floor(Math.random()*COLORS.length)]});
+    }
+  }
+  function launch(x){
+    rockets.push({
+      x: (typeof x === "number") ? x : W*(0.15+Math.random()*0.7),
+      y: H+6,
+      vy: -(H*0.011 + Math.random()*3),
+      targetY: H*(0.14+Math.random()*0.34)
+    });
+  }
+  function show(n){
+    for (var i = 0; i < n; i++){
+      (function(i){ setTimeout(function(){ launch(); }, i*260); })(i);
+    }
+  }
+
+  var t = 0;
+  function frame(){
+    t += 0.016;
+    ctx.clearRect(0,0,W,H);
+    for (var s = 0; s < stars.length; s++){
+      var st = stars[s];
+      ctx.globalAlpha = 0.45 + 0.4*Math.sin(t*1.6 + st.p);
+      ctx.fillStyle = "#fdf6e3";
+      ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI*2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    rockets = rockets.filter(function(r){
+      r.y += r.vy; r.vy += 0.06;
+      ctx.fillStyle = "#ffe9b0";
+      ctx.beginPath(); ctx.arc(r.x, r.y, 2.2, 0, Math.PI*2); ctx.fill();
+      if (r.y <= r.targetY || r.vy >= -1){ explode(r.x, r.y); return false; }
+      return true;
+    });
+    parts = parts.filter(function(p){
+      p.x += p.vx; p.y += p.vy; p.vy += 0.045; p.vx *= 0.985; p.life -= p.decay;
+      if (p.life <= 0) return false;
+      ctx.globalAlpha = Math.max(p.life, 0);
+      ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, Math.PI*2); ctx.fill();
+      return true;
+    });
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  if (!reduced){ show(5); setInterval(function(){ if (!document.hidden && Math.random()<0.55) launch(); }, 2600); }
+  else { explode(W/2, H*0.28); }
+
+  document.getElementById("burstBtn").addEventListener("click", function(){ show(6); });
+  document.addEventListener("pointerdown", function(e){
+    if (e.target.closest("button, a")) return;
+    explode(e.clientX, e.clientY);
+  });
+})();
+</script>
+</body>
+</html>
