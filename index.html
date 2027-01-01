@@ -53,7 +53,47 @@ footer a{color:#f4c95d;font-weight:700}
 .bottom a{flex:1;text-align:center;background:#0b6b4f;color:#fff;font-weight:800;padding:13px;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .bottom a:last-child{background:#f4c95d;color:#17352b}
 @media(min-width:700px){.students{grid-template-columns:repeat(4,1fr)}.bottom{display:none}footer{padding-bottom:26px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+/* iOS-style motion everywhere */
+:root{--spring:cubic-bezier(.22,1.36,.36,1);--ease:cubic-bezier(.25,.8,.25,1)}
+html{scroll-behavior:smooth}
+body{animation:pageIn .7s var(--ease) both}
+@keyframes pageIn{from{opacity:0}to{opacity:1}}
+header{animation:slideDown .8s var(--spring) both;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+@keyframes slideDown{from{transform:translateY(-110%);opacity:0}to{transform:none;opacity:1}}
+.nav img{animation:popIn .9s var(--spring) .15s both}
+@keyframes popIn{0%{transform:scale(.4) rotate(-10deg);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+.hero{background-size:180% 180%;animation:heroGrad 9s ease-in-out infinite alternate;will-change:background-position}
+@keyframes heroGrad{from{background-position:0% 0%}to{background-position:100% 100%}}
+.hero img{box-shadow:0 0 0 0 rgba(244,201,93,.55);animation:float 3.5s ease-in-out infinite,ring 2.6s ease-out infinite}
+@keyframes ring{70%{box-shadow:0 0 0 22px rgba(244,201,93,0)}100%{box-shadow:0 0 0 0 rgba(244,201,93,0)}}
+h1,h2{background:linear-gradient(100deg,#063d2e 20%,#12805f 40%,#e9b44c 50%,#12805f 60%,#063d2e 80%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 5s linear infinite}
+.hero h1,.ny h2{background-image:linear-gradient(100deg,#fff 25%,#f4c95d 50%,#fff 75%)}
+@keyframes shimmer{to{background-position:-220% 0}}
+.rv{opacity:0;transform:translateY(30px) scale(.97);filter:blur(4px);transition:opacity .75s var(--ease) var(--d,0s),transform .85s var(--spring) var(--d,0s),filter .75s var(--ease) var(--d,0s);will-change:opacity,transform}
+.rv.in{opacity:1;transform:none;filter:none}
+.card,.prog,.teacher,.stat,.students figure,.chip,.btn,.call,.bottom a,footer{transition:transform .45s var(--spring),box-shadow .45s var(--ease)}
+.card:hover,.teacher:hover,.stat:hover,.students figure:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 16px 34px rgba(6,61,46,.18)}
+.prog:hover{transform:translateY(-6px) rotate(-1.5deg) scale(1.05)}
+.prog span{animation:bob 2.8s ease-in-out infinite}
+.prog:nth-child(2n) span{animation-delay:.5s}.prog:nth-child(3n) span{animation-delay:1s}
+@keyframes bob{50%{transform:translateY(-6px) scale(1.12) rotate(-4deg)}}
+.students img{transition:transform .8s var(--spring)}
+.students figure:hover img{transform:scale(1.1) rotate(1deg)}
+.chip:hover{transform:scale(1.12) rotate(-2deg)}
+.btn,.call,.bottom a{position:relative}
+.btn:hover,.call:hover,.bottom a:hover{transform:scale(1.07)}
+.btn:active,.call:active,.bottom a:active,.chip:active,.prog:active,.teacher:active{transform:scale(.93);transition-duration:.12s}
+.btn{animation:btnPulse 2.4s ease-in-out infinite}
+@keyframes btnPulse{50%{box-shadow:0 0 0 9px rgba(244,201,93,.18)}}
+.stat b{animation:popIn .8s var(--spring) both}
+.ny{animation:nyGlow 3.4s ease-in-out infinite}
+@keyframes nyGlow{50%{box-shadow:0 0 44px rgba(233,180,76,.45)}}
+.teacher{animation:teacherIn .8s var(--spring) both}
+.bottom{animation:slideUp 1s var(--spring) .5s both}
+@keyframes slideUp{from{transform:translateY(130%);opacity:0}to{transform:none;opacity:1}}
+footer a,.card a{transition:opacity .3s,transform .3s var(--spring);display:inline-block}
+footer a:hover,.card a:hover{transform:scale(1.08);opacity:.85}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1!important;transform:none!important;filter:none!important}}
 </style></head><body>
 <header><div class="nav"><img src="assets/logo.jpg" alt="logo" width="46" height="46">
 <div><b>রাইজিং সান মডেল স্কুল<small>নয়াপাড়া · সাবরাং · টেকনাফ</small></b></div>
@@ -110,5 +150,60 @@ footer a{color:#f4c95d;font-weight:700}
 <footer><strong>রাইজিং সান মডেল স্কুল</strong><br>স্থাপিত ২০১৯ · নয়াপাড়া, সাবরাং, টেকনাফ<br>
 <a href="tel:+8801621853201">01621853201</a></footer>
 <div class="bottom"><a href="tel:+8801621853201">📞 কল করুন</a><a href="https://risingsunmodelschool.eduonebd.com/">মূল ওয়েবসাইট</a></div>
-<script>var ny=document.getElementById('ny');if('IntersectionObserver'in window){new IntersectionObserver(function(e){ny.querySelectorAll('.spark,.moon').forEach(function(s){s.style.animationPlayState=e[0].isIntersecting?'running':'paused'})}).observe(ny)}</script>
+<script>
+(function(){
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var ny=document.getElementById('ny');
+/* reveal EVERYTHING visible, staggered within each parent */
+var sel='h1,h2,p,.en,.card,.prog,.students figure,.chip,.teacher,.stat,.btn,.notice,footer,footer strong,.ny,.moon,.sub,.hero img,.nav b';
+var els=[].slice.call(document.querySelectorAll(sel));
+var seen=new Map();
+els.forEach(function(el){
+  var p=el.parentElement,n=seen.get(p)||0;seen.set(p,n+1);
+  el.style.setProperty('--d',Math.min(n*0.09,0.63)+'s');
+  if(!reduce)el.classList.add('rv');
+});
+function show(el){el.classList.add('in');count(el)}
+if(reduce||!('IntersectionObserver'in window)){els.forEach(show)}
+else{
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){show(e.target);io.unobserve(e.target)}
+  })},{threshold:.1,rootMargin:'0px 0px -6% 0px'});
+  els.forEach(function(el){io.observe(el)});
+  setTimeout(function(){els.forEach(show)},4000); /* safety: never stay hidden */
+}
+/* animated counters (Bengali digits) */
+var BN='০১২৩৪৫৬৭৮৯';
+function toBN(s){return String(s).replace(/\d/g,function(d){return BN[d]})}
+function count(el){
+  if(reduce||el.dataset.done)return;
+  var b=el.matches&&el.matches('.stat')?el.querySelector('b'):null;
+  if(!b)return;el.dataset.done=1;
+  var m=b.textContent.match(/[০-৯]+/);if(!m)return;
+  var target=parseInt(m[0].replace(/[০-৯]/g,function(c){return BN.indexOf(c)}),10);
+  var suffix=b.textContent.slice(m.index+m[0].length),t0=null;
+  function step(t){if(!t0)t0=t;var k=Math.min((t-t0)/1300,1);
+    k=1-Math.pow(1-k,3);b.textContent=toBN(Math.round(target*k))+suffix;
+    if(k<1)requestAnimationFrame(step)}
+  requestAnimationFrame(step);
+}
+/* pause banner sparkles offscreen */
+if(ny&&'IntersectionObserver'in window){
+  new IntersectionObserver(function(e){
+    ny.querySelectorAll('.spark,.moon').forEach(function(s){
+      s.style.animationPlayState=e[0].isIntersecting?'running':'paused'});
+  }).observe(ny);
+}
+/* subtle hero parallax */
+var hero=document.querySelector('.hero'),ticking=false;
+if(hero&&!reduce)addEventListener('scroll',function(){
+  if(ticking)return;ticking=true;
+  requestAnimationFrame(function(){
+    var y=Math.min(scrollY,420);
+    hero.style.backgroundPosition='50% '+(y*0.12)+'px';
+    ticking=false;
+  });
+},{passive:true});
+})();
+</script>
 </body></html>
