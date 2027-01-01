@@ -94,6 +94,38 @@ h1,h2{background:linear-gradient(100deg,#063d2e 20%,#12805f 40%,#e9b44c 50%,#128
 footer a,.card a{transition:opacity .3s,transform .3s var(--spring);display:inline-block}
 footer a:hover,.card a:hover{transform:scale(1.08);opacity:.85}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1!important;transform:none!important;filter:none!important}}
+
+.glass{background:rgba(255,255,255,.72);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border:1px solid rgba(255,255,255,.7)}
+.feats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:700px){.feats{grid-template-columns:repeat(4,1fr)}}
+.feat{border-radius:26px;padding:20px 12px;text-align:center;font-weight:800;cursor:pointer;box-shadow:0 10px 28px rgba(6,61,46,.13);transition:transform .45s var(--spring),box-shadow .45s}
+.feat:hover{transform:translateY(-7px) scale(1.04) rotate(-1deg)}
+.feat:active{transform:scale(.92)}
+.feat i{display:flex;align-items:center;justify-content:center;width:60px;height:60px;margin:0 auto 10px;font-size:1.9rem;font-style:normal;border-radius:19px;background:linear-gradient(145deg,#0b6b4f,#12805f);box-shadow:0 8px 18px rgba(11,107,79,.35);animation:bob 3s ease-in-out infinite}
+.feat:nth-child(2n) i{background:linear-gradient(145deg,#e9b44c,#f4c95d);animation-delay:.4s}
+.feat small{display:block;color:#5b6f66;font-weight:400}
+.sheetbg{position:fixed;inset:0;background:rgba(4,41,31,.45);backdrop-filter:blur(6px);z-index:50;opacity:0;pointer-events:none;transition:opacity .35s}
+.sheetbg.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:10px;right:10px;bottom:10px;z-index:51;border-radius:30px;padding:26px 22px;text-align:center;transform:translateY(130%);transition:transform .65s var(--spring);max-width:560px;margin:auto;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.sheet.on{transform:none}
+.sheet .ic{font-size:3rem}.sheet h3{font-size:1.5rem;color:#063d2e;margin:6px}
+.grab{width:46px;height:5px;border-radius:99px;background:#bbb;margin:0 auto 14px}
+.tabbar{position:fixed;left:10px;right:10px;bottom:10px;z-index:40;display:flex;border-radius:26px;padding:7px;box-shadow:0 14px 36px rgba(6,61,46,.28);animation:slideUp 1s var(--spring) .4s both}
+.tabbar a{flex:1;text-align:center;font-size:.78rem;font-weight:800;color:#5b6f66;padding:6px 0;border-radius:19px;transition:all .4s var(--spring)}
+.tabbar a span{display:block;font-size:1.35rem}
+.tabbar a.act{background:#0b6b4f;color:#fff;transform:translateY(-5px) scale(1.05)}
+.tabbar a:active{transform:scale(.9)}
+.bottom{display:none!important}
+body{padding-bottom:96px}
+.search{width:100%;padding:15px 18px;border-radius:18px;border:2px solid #cfe5da;font-size:1rem;font-family:inherit;margin-bottom:12px;background:#fff;outline:none;transition:all .35s}
+.search:focus{border-color:#0b6b4f;box-shadow:0 0 0 5px rgba(11,107,79,.15);transform:scale(1.01)}
+.faq{border-radius:20px;margin-bottom:10px;overflow:hidden}
+.faq button{width:100%;text-align:left;background:#fff;border:0;padding:17px;font:inherit;font-weight:800;color:#063d2e;cursor:pointer}
+.faq .ans{max-height:0;overflow:hidden;transition:max-height .55s var(--spring);background:#fff;padding:0 17px}
+.faq.open .ans{max-height:220px;padding-bottom:16px}
+.steps{display:grid;gap:10px}
+.step{display:flex;gap:13px;align-items:center;border-radius:22px;padding:15px}
+.step b.n{flex:0 0 44px;height:44px;border-radius:50%;background:linear-gradient(145deg,#e9b44c,#f4c95d);display:flex;align-items:center;justify-content:center;font-size:1.2rem;animation:bob 3s ease-in-out infinite}
 </style></head><body>
 <header><div class="nav"><img src="assets/logo.jpg" alt="logo" width="46" height="46">
 <div><b>রাইজিং সান মডেল স্কুল<small>নয়াপাড়া · সাবরাং · টেকনাফ</small></b></div>
@@ -115,6 +147,12 @@ footer a:hover,.card a:hover{transform:scale(1.08);opacity:.85}
 <div class="prog"><span>🌱</span>নার্সারি</div><div class="prog"><span>📚</span>প্রথম শ্রেণি</div>
 <div class="prog"><span>✏️</span>দ্বিতীয় শ্রেণি</div><div class="prog"><span>🔢</span>তৃতীয় শ্রেণি</div>
 <div class="prog"><span>🌍</span>চতুর্থ শ্রেণি</div><div class="prog"><span>🏆</span>পঞ্চম শ্রেণি</div></div></section>
+<section id="features"><h2>ডিজিটাল সেবা</h2><p class="sub">প্রতিটি কার্ডে চাপ দিন, বিস্তারিত দেখুন</p><div class="feats" id="feats"></div></section>
+<section id="admission"><h2>ভর্তি ২০২৭ — ধাপে ধাপে</h2><p class="sub">নার্সারি থেকে পঞ্চম শ্রেণি</p><div class="steps">
+<div class="step glass"><b class="n">১</b><div><strong>কল করুন</strong><br>01621853201 নম্বরে কল করে আসন জেনে নিন</div></div>
+<div class="step glass"><b class="n">২</b><div><strong>স্কুলে আসুন</strong><br>শিশুর জন্ম নিবন্ধন ও ছবি সঙ্গে আনুন</div></div>
+<div class="step glass"><b class="n">৩</b><div><strong>ফর্ম পূরণ করুন</strong><br>ভর্তি ফর্ম পূরণ করে জমা দিন</div></div>
+<div class="step glass"><b class="n">৪</b><div><strong>ভর্তি সম্পন্ন</strong><br>স্বাগতম রাইজিং সান পরিবারে 🎉</div></div></div></section>
 <section><h2>🏆 ৩৯টি বৃত্তি</h2><p class="sub">২০২৬ সালের বৃত্তিপ্রাপ্ত শিক্ষার্থী</p>
 <div class="students">
 <figure><img src="assets/asif.jpg" alt="আসিফ আব্দুল মাজেদ" loading="lazy" decoding="async"><figcaption>আসিফ আব্দুল মাজেদ</figcaption></figure>
@@ -138,10 +176,11 @@ footer a:hover,.card a:hover{transform:scale(1.08);opacity:.85}
 <div class="teacher">মুক্তার আহমেদ<span>শিক্ষক</span></div>
 <div class="teacher">মোঃ জাবেদ উদ্দিন<span>শিক্ষক</span></div>
 <div class="teacher">শহিদুল ইসলাম<span>শিক্ষক</span></div></div></section>
-<section><h2>নোটিশ</h2><p class="sub">সর্বশেষ খবর</p>
+<section id="notice"><h2>নোটিশ</h2><p class="sub">সর্বশেষ খবর</p><input class="search" id="nsearch" type="search" placeholder="🔍 নোটিশ খুঁজুন...">
 <div class="card notice"><strong>শুভ নববর্ষ ২০২৭</strong><br>নতুন শিক্ষাবর্ষে সবাইকে স্বাগতম। নার্সারি থেকে পঞ্চম শ্রেণিতে ভর্তি চলছে — বিস্তারিত জানতে কল করুন 01621853201।</div>
 <div class="card notice"><strong>ভর্তি ২০২৭</strong><br>আসন সীমিত। সন্তানের ভর্তির জন্য স্কুলে যোগাযোগ করুন।</div></section>
-<section><h2>যোগাযোগ</h2><p class="sub">আমরা আছি আপনার পাশে</p>
+<section><h2>সাধারণ প্রশ্ন</h2><p class="sub">অভিভাবকদের জন্য</p><div id="faqs"></div></section>
+<section id="contact"><h2>যোগাযোগ</h2><p class="sub">আমরা আছি আপনার পাশে</p>
 <div class="card" style="text-align:center">📍 নয়াপাড়া, সাবরাং, টেকনাফ, কক্সবাজার<br>
 📞 <a href="tel:+8801621853201"><strong>01621853201</strong></a><br>
 <a href="https://www.facebook.com/share/1AA1t9hpY5/">Facebook পেজ</a> ·
@@ -149,6 +188,8 @@ footer a:hover,.card a:hover{transform:scale(1.08);opacity:.85}
 </main>
 <footer><strong>রাইজিং সান মডেল স্কুল</strong><br>স্থাপিত ২০১৯ · নয়াপাড়া, সাবরাং, টেকনাফ<br>
 <a href="tel:+8801621853201">01621853201</a></footer>
+<div class="sheetbg" id="sheetbg"></div><div class="sheet glass" id="sheet" role="dialog"><div class="grab"></div><div class="ic" id="sh-ic"></div><h3 id="sh-t"></h3><p id="sh-d"></p><div class="btns"><a class="btn" id="sh-link" href="#">খুলুন</a><button class="btn ghost" id="sh-close" style="color:#063d2e;border-color:#063d2e">বন্ধ করুন</button></div></div>
+<nav class="tabbar glass"><a href="#" class="act"><span>🏠</span>হোম</a><a href="#admission"><span>🎒</span>ভর্তি</a><a href="https://spontaneous-donut-52c1ae.netlify.app/"><span>📋</span>ফলাফল</a><a href="#notice"><span>🔔</span>নোটিশ</a><a href="tel:+8801621853201"><span>📞</span>কল</a></nav>
 <div class="bottom"><a href="tel:+8801621853201">📞 কল করুন</a><a href="https://risingsunmodelschool.eduonebd.com/">মূল ওয়েবসাইট</a></div>
 <script>
 (function(){
@@ -204,6 +245,42 @@ if(hero&&!reduce)addEventListener('scroll',function(){
     ticking=false;
   });
 },{passive:true});
+
+var F=[
+["✅","ডিজিটাল হাজিরা","QR ও ডিজিটাল পদ্ধতিতে প্রতিদিনের হাজিরা","tel:+8801621853201","কল করুন"],
+["🎒","অনলাইন ভর্তি","নার্সারি–পঞ্চম শ্রেণি, ভর্তি ২০২৭ চলছে","tel:+8801621853201","কল করুন"],
+["📋","ফলাফল","শ্রেণি ও রোল দিয়ে অনলাইনে ফলাফল দেখুন","https://spontaneous-donut-52c1ae.netlify.app/","ফলাফল দেখুন"],
+["💬","SMS নোটিশ","গুরুত্বপূর্ণ নোটিশ অভিভাবকদের কাছে পৌঁছে যায়","https://risingsunmodelschool.eduonebd.com/","মূল ওয়েবসাইট"],
+["👨‍👩‍👧","শিক্ষার্থী পোর্টাল","শিক্ষার্থীর তথ্য, ফলাফল ও নোটিশ এক জায়গায়","https://risingsunmodelschool.eduonebd.com/","মূল ওয়েবসাইট"],
+["🗓️","ক্লাস রুটিন","শ্রেণিভিত্তিক ক্লাস রুটিন মূল ওয়েবসাইটে","https://risingsunmodelschool.eduonebd.com/","মূল ওয়েবসাইট"],
+["💰","ফি/হিসাব","ফি ও হিসাবের তথ্যের জন্য স্কুলে কল করুন","tel:+8801621853201","01621853201"],
+["🤝","শিক্ষক-অভিভাবক যোগাযোগ","যেকোনো প্রয়োজনে সরাসরি কথা বলুন","tel:+8801621853201","কল করুন"]];
+var fw=document.getElementById('feats');
+F.forEach(function(f,i){var d=document.createElement('div');d.className='feat glass';d.tabIndex=0;
+d.innerHTML='<i>'+f[0]+'</i>'+f[1]+'<small>চাপ দিন ›</small>';
+d.onclick=function(){open(f)};d.onkeydown=function(e){if(e.key==='Enter')open(f)};fw.appendChild(d)});
+var sheet=document.getElementById('sheet'),bg=document.getElementById('sheetbg');
+function open(f){document.getElementById('sh-ic').textContent=f[0];
+document.getElementById('sh-t').textContent=f[1];
+document.getElementById('sh-d').textContent=f[2];
+var l=document.getElementById('sh-link');l.href=f[3];l.textContent=f[4];
+sheet.classList.add('on');bg.classList.add('on')}
+function close(){sheet.classList.remove('on');bg.classList.remove('on')}
+bg.onclick=close;document.getElementById('sh-close').onclick=close;
+var Q=[["ভর্তি কোন শ্রেণিতে হয়?","নার্সারি থেকে পঞ্চম শ্রেণি পর্যন্ত। ভর্তি ২০২৭ চলছে।"],
+["ফলাফল কীভাবে দেখবো?","নিচের ফলাফল বোতামে চাপ দিয়ে শ্রেণি ও রোল নম্বর দিন।"],
+["স্কুল কোথায়?","নয়াপাড়া, সাবরাং, টেকনাফ, কক্সবাজার।"],
+["যোগাযোগের নম্বর?","01621853201"]];
+var fq=document.getElementById('faqs');
+Q.forEach(function(q){var d=document.createElement('div');d.className='faq';
+d.innerHTML='<button>'+q[0]+' ▾</button><div class="ans">'+q[1]+'</div>';
+d.querySelector('button').onclick=function(){d.classList.toggle('open')};fq.appendChild(d)});
+var ns=document.getElementById('nsearch');
+if(ns)ns.oninput=function(){var v=ns.value.trim();
+document.querySelectorAll('.notice').forEach(function(n){
+n.style.display=(!v||n.textContent.indexOf(v)>-1)?'':'none'})};
+document.querySelectorAll('.tabbar a').forEach(function(a){
+a.onclick=function(){document.querySelectorAll('.tabbar a').forEach(function(x){x.classList.remove('act')});a.classList.add('act')}});
 })();
 </script>
 </body></html>
